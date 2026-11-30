@@ -32,14 +32,14 @@ public class Main {
             // Grava os objetos em um arquivo binário.
             arquivoRepositorio.salvarJogos(
                     jogoRepositorio.listarTodos(),
-                    "export/jogos.dat"
+                    "export/jogos.bin"
             );
 
             System.out.println("Arquivo binário salvo com sucesso!");
 
             // Recupera os objetos armazenados no arquivo binário.
             List<Jogo> jogosRecuperados =
-                    arquivoRepositorio.carregarJogos("export/jogos.dat");
+                    arquivoRepositorio.carregarJogos("export/jogos.bin");
 
             System.out.println("Jogos recuperados: "
                     + jogosRecuperados.size());
