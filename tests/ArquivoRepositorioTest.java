@@ -29,16 +29,20 @@ public class ArquivoRepositorioTest {
         List<Plataforma> plataformas = new ArrayList<>();
         plataformas.add(new Plataforma("PC"));
 
-        JogoDigital jogo = new JogoDigital(
-                "Minecraft",
-                new Genero("Sandbox"),
-                new Avaliacao(4.5, 1000),
+        EstatisticasJogo estatisticas = new EstatisticasJogo(
                 2011,
                 93.0,
                 50,
                 2,
+                1
+        );
+
+        JogoDigital jogo = new JogoDigital(
+                "Minecraft",
+                new Genero("Sandbox"),
+                new Avaliacao(4.5, 1000),
+                estatisticas,
                 new TipoJogo("Singleplayer"),
-                1,
                 plataformas,
                 new ClassificacaoIndicativa("Everyone 10+")
         );
@@ -80,14 +84,24 @@ public class ArquivoRepositorioTest {
         Jogo recuperado = recuperados.get(0);
 
         assertEquals(original.getNome(), recuperado.getNome());
-        assertEquals(original.getAnoLancamento(),
-                recuperado.getAnoLancamento());
         assertEquals(original.getGeneroPrincipal().getNome(),
                 recuperado.getGeneroPrincipal().getNome());
         assertEquals(original.getAvaliacao().getNota(),
                 recuperado.getAvaliacao().getNota());
         assertEquals(original.getTipoJogo().getTipo(),
                 recuperado.getTipoJogo().getTipo());
+
+        // Verifica os dados armazenados em EstatisticasJogo.
+        assertEquals(original.getEstatisticas().getAnoLancamento(),
+                recuperado.getEstatisticas().getAnoLancamento());
+        assertEquals(original.getEstatisticas().getNotaMetacritic(),
+                recuperado.getEstatisticas().getNotaMetacritic());
+        assertEquals(original.getEstatisticas().getTempoJogo(),
+                recuperado.getEstatisticas().getTempoJogo());
+        assertEquals(original.getEstatisticas().getQuantidadeGeneros(),
+                recuperado.getEstatisticas().getQuantidadeGeneros());
+        assertEquals(original.getEstatisticas().getQuantidadePlataformas(),
+                recuperado.getEstatisticas().getQuantidadePlataformas());
     }
 
     // Verifica se um arquivo inexistente gera IOException.

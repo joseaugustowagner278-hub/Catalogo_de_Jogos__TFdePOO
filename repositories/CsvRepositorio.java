@@ -9,6 +9,7 @@ import java.util.List;
 
 import models.Avaliacao;
 import models.ClassificacaoIndicativa;
+import models.EstatisticasJogo;
 import models.Genero;
 import models.Jogo;
 import models.JogoConsole;
@@ -59,7 +60,7 @@ public class CsvRepositorio {
         return jogos;
     }
 
-    // Converte os dados do CSV e cria os objetos que compõem cada jogo.
+    // Converte os valores do CSV para objetos das classes do modelo.
     private Jogo converterParaJogo(String[] dados) {
 
         String nome = obterTexto(dados[0]);
@@ -71,25 +72,28 @@ public class CsvRepositorio {
                 obterInteiro(dados[3])
         );
 
-        Integer anoLancamento = obterInteiro(dados[4]);
-        Double notaMetacritic = obterDouble(dados[5]);
-        Integer tempoJogo = obterInteiro(dados[6]);
-        Integer quantidadeGeneros = obterInteiro(dados[7]);
+        EstatisticasJogo estatisticas = new EstatisticasJogo(
+                obterInteiro(dados[4]),
+                obterDouble(dados[5]),
+                obterInteiro(dados[6]),
+                obterInteiro(dados[7]),
+                obterInteiro(dados[9])
+        );
 
         TipoJogo tipoJogo = new TipoJogo(obterTexto(dados[8]));
-
-        Integer quantidadePlataformas = obterInteiro(dados[9]);
 
         Boolean disponivelPC = obterBoolean(dados[10]);
         Boolean disponivelConsole = obterBoolean(dados[11]);
         Boolean disponivelMobile = obterBoolean(dados[12]);
 
-        ClassificacaoIndicativa classificacao =
-                new ClassificacaoIndicativa(obterTexto(dados[13]));
+        String classificacao = obterTexto(dados[13]);
 
+        ClassificacaoIndicativa classificacaoIndicativa =
+                new ClassificacaoIndicativa(classificacao);
+
+        // Cria os objetos das plataformas disponíveis.
         List<Plataforma> plataformas = new ArrayList<>();
 
-        // Adiciona somente as plataformas disponíveis para o jogo.
         if (Boolean.TRUE.equals(disponivelPC)) {
             plataformas.add(new Plataforma("PC"));
         }
@@ -105,18 +109,14 @@ public class CsvRepositorio {
         // Escolhe a subclasse conforme a disponibilidade para consoles.
         if (Boolean.TRUE.equals(disponivelConsole)) {
             return new JogoConsole(
-                    nome, genero, avaliacao, anoLancamento,
-                    notaMetacritic, tempoJogo, quantidadeGeneros,
-                    tipoJogo, quantidadePlataformas, plataformas,
-                    classificacao
+                    nome, genero, avaliacao, estatisticas,
+                    tipoJogo, plataformas, classificacaoIndicativa
             );
         }
 
         return new JogoDigital(
-                nome, genero, avaliacao, anoLancamento,
-                notaMetacritic, tempoJogo, quantidadeGeneros,
-                tipoJogo, quantidadePlataformas, plataformas,
-                classificacao
+                nome, genero, avaliacao, estatisticas,
+                tipoJogo, plataformas, classificacaoIndicativa
         );
     }
 

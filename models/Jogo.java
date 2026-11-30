@@ -13,31 +13,21 @@ public abstract class Jogo implements Serializable {
     private String nome;
     private Genero generoPrincipal;
     private Avaliacao avaliacao;
-    private Integer anoLancamento;
-    private Double notaMetacritic;
-    private Integer tempoJogo;
-    private Integer quantidadeGeneros;
+    private EstatisticasJogo estatisticas;
     private TipoJogo tipoJogo;
-    private Integer quantidadePlataformas;
     private List<Plataforma> plataformas;
     private ClassificacaoIndicativa classificacaoIndicativa;
 
     public Jogo(String nome, Genero generoPrincipal, Avaliacao avaliacao,
-            Integer anoLancamento, Double notaMetacritic,
-            Integer tempoJogo, Integer quantidadeGeneros,
-            TipoJogo tipoJogo, Integer quantidadePlataformas,
+            EstatisticasJogo estatisticas, TipoJogo tipoJogo,
             List<Plataforma> plataformas,
             ClassificacaoIndicativa classificacaoIndicativa) {
 
         this.nome = nome;
         this.generoPrincipal = generoPrincipal;
         this.avaliacao = avaliacao;
-        this.anoLancamento = anoLancamento;
-        this.notaMetacritic = notaMetacritic;
-        this.tempoJogo = tempoJogo;
-        this.quantidadeGeneros = quantidadeGeneros;
+        this.estatisticas = estatisticas;
         this.tipoJogo = tipoJogo;
-        this.quantidadePlataformas = quantidadePlataformas;
         this.plataformas = new ArrayList<>(plataformas);
         this.classificacaoIndicativa = classificacaoIndicativa;
     }
@@ -66,36 +56,53 @@ public abstract class Jogo implements Serializable {
         this.avaliacao = avaliacao;
     }
 
+    public EstatisticasJogo getEstatisticas() {
+        return estatisticas;
+    }
+
+    public void setEstatisticas(EstatisticasJogo estatisticas) {
+        this.estatisticas = estatisticas;
+    }
+
+    // Mantém os métodos antigos, acessando os dados de EstatisticasJogo.
     public Integer getAnoLancamento() {
-        return anoLancamento;
+        return estatisticas.getAnoLancamento();
     }
 
     public void setAnoLancamento(Integer anoLancamento) {
-        this.anoLancamento = anoLancamento;
+        estatisticas.setAnoLancamento(anoLancamento);
     }
 
     public Double getNotaMetacritic() {
-        return notaMetacritic;
+        return estatisticas.getNotaMetacritic();
     }
 
     public void setNotaMetacritic(Double notaMetacritic) {
-        this.notaMetacritic = notaMetacritic;
+        estatisticas.setNotaMetacritic(notaMetacritic);
     }
 
     public Integer getTempoJogo() {
-        return tempoJogo;
+        return estatisticas.getTempoJogo();
     }
 
     public void setTempoJogo(Integer tempoJogo) {
-        this.tempoJogo = tempoJogo;
+        estatisticas.setTempoJogo(tempoJogo);
     }
 
     public Integer getQuantidadeGeneros() {
-        return quantidadeGeneros;
+        return estatisticas.getQuantidadeGeneros();
     }
 
     public void setQuantidadeGeneros(Integer quantidadeGeneros) {
-        this.quantidadeGeneros = quantidadeGeneros;
+        estatisticas.setQuantidadeGeneros(quantidadeGeneros);
+    }
+
+    public Integer getQuantidadePlataformas() {
+        return estatisticas.getQuantidadePlataformas();
+    }
+
+    public void setQuantidadePlataformas(Integer quantidadePlataformas) {
+        estatisticas.setQuantidadePlataformas(quantidadePlataformas);
     }
 
     public TipoJogo getTipoJogo() {
@@ -104,14 +111,6 @@ public abstract class Jogo implements Serializable {
 
     public void setTipoJogo(TipoJogo tipoJogo) {
         this.tipoJogo = tipoJogo;
-    }
-
-    public Integer getQuantidadePlataformas() {
-        return quantidadePlataformas;
-    }
-
-    public void setQuantidadePlataformas(Integer quantidadePlataformas) {
-        this.quantidadePlataformas = quantidadePlataformas;
     }
 
     public List<Plataforma> getPlataformas() {
@@ -156,12 +155,12 @@ public abstract class Jogo implements Serializable {
         Jogo outro = (Jogo) obj;
 
         return Objects.equals(nome, outro.nome)
-                && Objects.equals(anoLancamento, outro.anoLancamento);
+                && Objects.equals(getAnoLancamento(), outro.getAnoLancamento());
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(nome, anoLancamento);
+        return Objects.hash(nome, getAnoLancamento());
     }
 
     // Retorna as principais informações do jogo em formato de texto.
@@ -171,7 +170,7 @@ public abstract class Jogo implements Serializable {
                 "nome='" + nome + '\'' +
                 ", generoPrincipal=" + generoPrincipal +
                 ", avaliacao=" + avaliacao +
-                ", anoLancamento=" + anoLancamento +
+                ", estatisticas=" + estatisticas +
                 ", tipoJogo=" + tipoJogo +
                 ", plataformas=" + plataformas +
                 ", classificacaoIndicativa=" + classificacaoIndicativa +

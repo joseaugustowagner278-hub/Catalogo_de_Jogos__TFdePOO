@@ -6,17 +6,12 @@ import java.util.List;
 public class JogoConsole extends Jogo {
 
     public JogoConsole(String nome, Genero generoPrincipal,
-                       Avaliacao avaliacao, Integer anoLancamento,
-                       Double notaMetacritic, Integer tempoJogo,
-                       Integer quantidadeGeneros, TipoJogo tipoJogo,
-                       Integer quantidadePlataformas,
-                       List<Plataforma> plataformas,
+                       Avaliacao avaliacao, EstatisticasJogo estatisticas,
+                       TipoJogo tipoJogo, List<Plataforma> plataformas,
                        ClassificacaoIndicativa classificacaoIndicativa) {
 
-        super(nome, generoPrincipal, avaliacao, anoLancamento,
-                notaMetacritic, tempoJogo, quantidadeGeneros,
-                tipoJogo, quantidadePlataformas, plataformas,
-                classificacaoIndicativa);
+        super(nome, generoPrincipal, avaliacao, estatisticas,
+                tipoJogo, plataformas, classificacaoIndicativa);
     }
 
     // Verifica se o jogo possui disponibilidade para consoles.

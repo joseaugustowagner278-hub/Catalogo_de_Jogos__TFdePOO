@@ -26,16 +26,20 @@ public class JogoRepositorioTest {
         List<Plataforma> plataformas = new ArrayList<>();
         plataformas.add(new Plataforma("PC"));
 
-        jogo = new JogoDigital(
-                "Minecraft",
-                new Genero("Sandbox"),
-                new Avaliacao(4.5, 1000),
+        EstatisticasJogo estatisticas = new EstatisticasJogo(
                 2011,
                 93.0,
                 50,
                 2,
+                1
+        );
+
+        jogo = new JogoDigital(
+                "Minecraft",
+                new Genero("Sandbox"),
+                new Avaliacao(4.5, 1000),
+                estatisticas,
                 new TipoJogo("Singleplayer"),
-                1,
                 plataformas,
                 new ClassificacaoIndicativa("Everyone 10+")
         );
