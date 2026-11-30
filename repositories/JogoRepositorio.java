@@ -29,21 +29,21 @@ public class JogoRepositorio {
         return new ArrayList<>(jogos);
     }
 
-    // Procura um jogo pelo nome, ignorando diferenças entre maiúsculas e
-    // minúsculas.
-    public Jogo buscarPorNome(String nome) {
-        if (nome == null || nome.trim().isEmpty()) {
-            return null;
-        }
-
-        for (Jogo jogo : jogos) {
-            if (jogo.getNome().equalsIgnoreCase(nome)) {
-                return jogo;
-            }
-        }
-
+   // Procura um jogo pelo nome, ignorando diferenças entre maiúsculas e minúsculas.
+public Jogo buscarPorNome(String nome) {
+    if (nome == null || nome.trim().isEmpty()) {
         return null;
     }
+
+    for (Jogo jogo : jogos) {
+        if (jogo.getNome() != null
+                && jogo.getNome().equalsIgnoreCase(nome.trim())) {
+            return jogo;
+        }
+    }
+
+    return null;
+}
 
     // Remove um jogo do catálogo e informa se a remoção foi realizada.
     public boolean remover(Jogo jogo) {
