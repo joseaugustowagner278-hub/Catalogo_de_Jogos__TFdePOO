@@ -1,29 +1,28 @@
 
 package models;
 
-public class JogoConsole extends Jogo {
-    // o jogo possui mídia física
-    
-    public JogoConsole(String nome, String generoPrincipal, Double avaliacao,
-            Integer quantidadeAvaliacoes, Integer anoLancamento,
-            Double notaMetacritic, Integer tempoJogo,
-            Integer quantidadeGeneros, String tipoJogo,
-            Integer quantidadePlataformas, Boolean disponivelPC,
-            Boolean disponivelConsole, Boolean disponivelMobile,
-            String classificacaoIndicativa) {
+import java.util.List;
 
-        super(nome, generoPrincipal, avaliacao, quantidadeAvaliacoes,
-                anoLancamento, notaMetacritic, tempoJogo,
-                quantidadeGeneros, tipoJogo, quantidadePlataformas,
-                disponivelPC, disponivelConsole, disponivelMobile,
+public class JogoConsole extends Jogo {
+
+    public JogoConsole(String nome, Genero generoPrincipal,
+                       Avaliacao avaliacao, Integer anoLancamento,
+                       Double notaMetacritic, Integer tempoJogo,
+                       Integer quantidadeGeneros, TipoJogo tipoJogo,
+                       Integer quantidadePlataformas,
+                       List<Plataforma> plataformas,
+                       ClassificacaoIndicativa classificacaoIndicativa) {
+
+        super(nome, generoPrincipal, avaliacao, anoLancamento,
+                notaMetacritic, tempoJogo, quantidadeGeneros,
+                tipoJogo, quantidadePlataformas, plataformas,
                 classificacaoIndicativa);
     }
 
-    // Retorna se o jogo possui disponibilidade para consoles.
+    // Verifica se o jogo possui disponibilidade para consoles.
     @Override
     public String getDescricaoDisponibilidade() {
-
-        if (Boolean.TRUE.equals(getDisponivelConsole())) {
+        if (possuiPlataforma("Console")) {
             return "Disponível para consoles";
         }
 

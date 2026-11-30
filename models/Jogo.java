@@ -1,58 +1,46 @@
-// imformações gerais do jogo
+
 package models;
 
 import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Objects;
 
-// Classe base para os diferentes tipos de jogos do catálogo.
 public abstract class Jogo implements Serializable {
 
     private static final long serialVersionUID = 1L;
 
-    // Informações principais do jogo.
     private String nome;
-    private String generoPrincipal;
-    private Double avaliacao;
-    private Integer quantidadeAvaliacoes;
+    private Genero generoPrincipal;
+    private Avaliacao avaliacao;
     private Integer anoLancamento;
     private Double notaMetacritic;
     private Integer tempoJogo;
     private Integer quantidadeGeneros;
-    private String tipoJogo;
+    private TipoJogo tipoJogo;
     private Integer quantidadePlataformas;
+    private List<Plataforma> plataformas;
+    private ClassificacaoIndicativa classificacaoIndicativa;
 
-    // Plataformas em que o jogo está disponível.
-    private Boolean disponivelPC;
-    private Boolean disponivelConsole;
-    private Boolean disponivelMobile;
-
-    private String classificacaoIndicativa;
-
-    public Jogo(String nome, String generoPrincipal, Double avaliacao,
-            Integer quantidadeAvaliacoes, Integer anoLancamento,
-            Double notaMetacritic, Integer tempoJogo,
-            Integer quantidadeGeneros, String tipoJogo,
-            Integer quantidadePlataformas, Boolean disponivelPC,
-            Boolean disponivelConsole, Boolean disponivelMobile,
-            String classificacaoIndicativa) {
+    public Jogo(String nome, Genero generoPrincipal, Avaliacao avaliacao,
+            Integer anoLancamento, Double notaMetacritic,
+            Integer tempoJogo, Integer quantidadeGeneros,
+            TipoJogo tipoJogo, Integer quantidadePlataformas,
+            List<Plataforma> plataformas,
+            ClassificacaoIndicativa classificacaoIndicativa) {
 
         this.nome = nome;
         this.generoPrincipal = generoPrincipal;
         this.avaliacao = avaliacao;
-        this.quantidadeAvaliacoes = quantidadeAvaliacoes;
         this.anoLancamento = anoLancamento;
         this.notaMetacritic = notaMetacritic;
         this.tempoJogo = tempoJogo;
         this.quantidadeGeneros = quantidadeGeneros;
         this.tipoJogo = tipoJogo;
         this.quantidadePlataformas = quantidadePlataformas;
-        this.disponivelPC = disponivelPC;
-        this.disponivelConsole = disponivelConsole;
-        this.disponivelMobile = disponivelMobile;
+        this.plataformas = new ArrayList<>(plataformas);
         this.classificacaoIndicativa = classificacaoIndicativa;
     }
-
-    // Getters e setters para acessar e modificar os atributos.
 
     public String getNome() {
         return nome;
@@ -62,28 +50,20 @@ public abstract class Jogo implements Serializable {
         this.nome = nome;
     }
 
-    public String getGeneroPrincipal() {
+    public Genero getGeneroPrincipal() {
         return generoPrincipal;
     }
 
-    public void setGeneroPrincipal(String generoPrincipal) {
+    public void setGeneroPrincipal(Genero generoPrincipal) {
         this.generoPrincipal = generoPrincipal;
     }
 
-    public Double getAvaliacao() {
+    public Avaliacao getAvaliacao() {
         return avaliacao;
     }
 
-    public void setAvaliacao(Double avaliacao) {
+    public void setAvaliacao(Avaliacao avaliacao) {
         this.avaliacao = avaliacao;
-    }
-
-    public Integer getQuantidadeAvaliacoes() {
-        return quantidadeAvaliacoes;
-    }
-
-    public void setQuantidadeAvaliacoes(Integer quantidadeAvaliacoes) {
-        this.quantidadeAvaliacoes = quantidadeAvaliacoes;
     }
 
     public Integer getAnoLancamento() {
@@ -118,11 +98,11 @@ public abstract class Jogo implements Serializable {
         this.quantidadeGeneros = quantidadeGeneros;
     }
 
-    public String getTipoJogo() {
+    public TipoJogo getTipoJogo() {
         return tipoJogo;
     }
 
-    public void setTipoJogo(String tipoJogo) {
+    public void setTipoJogo(TipoJogo tipoJogo) {
         this.tipoJogo = tipoJogo;
     }
 
@@ -134,36 +114,32 @@ public abstract class Jogo implements Serializable {
         this.quantidadePlataformas = quantidadePlataformas;
     }
 
-    public Boolean getDisponivelPC() {
-        return disponivelPC;
+    public List<Plataforma> getPlataformas() {
+        return new ArrayList<>(plataformas);
     }
 
-    public void setDisponivelPC(Boolean disponivelPC) {
-        this.disponivelPC = disponivelPC;
+    public void setPlataformas(List<Plataforma> plataformas) {
+        this.plataformas = new ArrayList<>(plataformas);
     }
 
-    public Boolean getDisponivelConsole() {
-        return disponivelConsole;
-    }
-
-    public void setDisponivelConsole(Boolean disponivelConsole) {
-        this.disponivelConsole = disponivelConsole;
-    }
-
-    public Boolean getDisponivelMobile() {
-        return disponivelMobile;
-    }
-
-    public void setDisponivelMobile(Boolean disponivelMobile) {
-        this.disponivelMobile = disponivelMobile;
-    }
-
-    public String getClassificacaoIndicativa() {
+    public ClassificacaoIndicativa getClassificacaoIndicativa() {
         return classificacaoIndicativa;
     }
 
-    public void setClassificacaoIndicativa(String classificacaoIndicativa) {
+    public void setClassificacaoIndicativa(
+            ClassificacaoIndicativa classificacaoIndicativa) {
         this.classificacaoIndicativa = classificacaoIndicativa;
+    }
+
+    // Verifica se o jogo está disponível em determinada plataforma.
+    public boolean possuiPlataforma(String nomePlataforma) {
+        for (Plataforma plataforma : plataformas) {
+            if (plataforma.getNome().equalsIgnoreCase(nomePlataforma)) {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     // Cada tipo de jogo deverá apresentar sua própria descrição.
@@ -172,13 +148,10 @@ public abstract class Jogo implements Serializable {
     // Compara dois jogos pelo nome e ano de lançamento.
     @Override
     public boolean equals(Object obj) {
-        if (this == obj) {
+        if (this == obj)
             return true;
-        }
-
-        if (obj == null || getClass() != obj.getClass()) {
+        if (obj == null || getClass() != obj.getClass())
             return false;
-        }
 
         Jogo outro = (Jogo) obj;
 
@@ -196,11 +169,12 @@ public abstract class Jogo implements Serializable {
     public String toString() {
         return "Jogo{" +
                 "nome='" + nome + '\'' +
-                ", generoPrincipal='" + generoPrincipal + '\'' +
+                ", generoPrincipal=" + generoPrincipal +
                 ", avaliacao=" + avaliacao +
                 ", anoLancamento=" + anoLancamento +
-                ", tipoJogo='" + tipoJogo + '\'' +
-                ", classificacaoIndicativa='" + classificacaoIndicativa + '\'' +
+                ", tipoJogo=" + tipoJogo +
+                ", plataformas=" + plataformas +
+                ", classificacaoIndicativa=" + classificacaoIndicativa +
                 '}';
     }
 }

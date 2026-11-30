@@ -4,6 +4,7 @@ package repositories;
 import java.util.ArrayList;
 import java.util.List;
 
+import exceptions.JogoInvalidoException;
 import models.Jogo;
 
 public class JogoRepositorio {
@@ -17,7 +18,7 @@ public class JogoRepositorio {
     // Adiciona um jogo ao catálogo, impedindo valores nulos.
     public void adicionar(Jogo jogo) {
         if (jogo == null) {
-            throw new IllegalArgumentException("O jogo não pode ser nulo.");
+            throw new JogoInvalidoException("O jogo não pode ser nulo.");
         }
 
         jogos.add(jogo);
