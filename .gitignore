@@ -1,0 +1,8 @@
+*.class
+/out/
+/bin/
+/build/
+/target/
+/.vscode/
+/export/*.bin
+/export/*.dat
